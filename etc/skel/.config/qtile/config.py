@@ -33,6 +33,9 @@
 import os
 import subprocess
 
+import xcffib
+import xcffib.xproto
+
 from libqtile import bar, hook, layout, qtile, widget
 from libqtile.config import Drag, Group, Key, Match, Screen
 from libqtile.lazy import lazy
@@ -440,8 +443,34 @@ widget_defaults = dict(
 extension_defaults = widget_defaults.copy()
 
 
+# White for symbolic tray icons, then error / warning / success (16-bit RGB per channel).
+TRAY_COLORS = [0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0x5555, 0x5555, 0xFFFF, 0xAAAA, 0x0000, 0x5050, 0xFAFA, 0x7B7B]
+
+
+class KiroSystray(widget.Systray):
+    """Systray that announces _NET_SYSTEM_TRAY_COLORS."""
+
+    # qtile's tray sets no icon colours, so GTK draws symbolic tray icons (volctl's speaker via snixembed) black
+    # on the dark bar. GTK reads the colours when an icon docks, so they are set in the same request batch that
+    # announces the tray (login and every super+shift+r).
+    def _configure(self, qtile, bar):
+        first = not self.configured
+        super()._configure(qtile, bar)
+        if first:
+            self.conn.conn.core.ChangeProperty(
+                xcffib.xproto.PropMode.Replace,
+                self.window.wid,
+                self.conn.atoms["_NET_SYSTEM_TRAY_COLORS"],
+                xcffib.xproto.Atom.CARDINAL,
+                32,
+                len(TRAY_COLORS),
+                TRAY_COLORS,
+            )
+            self.conn.conn.flush()
+
+
 def tray_widget():
-    return widget.Systray(padding=6)
+    return KiroSystray(padding=6)
 
 
 def init_widgets_list(include_tray=True):

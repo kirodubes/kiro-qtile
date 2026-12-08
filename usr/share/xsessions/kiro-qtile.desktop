@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Kiro Qtile
+Comment=Kiro Qtile edition (qtile with Kiro's config, created at login when missing)
+Exec=kiro-qtile-session
+Type=Application
+DesktopNames=qtile

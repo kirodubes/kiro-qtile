@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026.12.08
+
+### What Changed
+- **Own "Kiro Qtile" login entry.** It creates the config folder at login when it is missing (a desktop installed after the user was made never got it from skel), and the plain upstream entry is hidden by a pacman hook.
+- White tray icons (the systray announces its colours).
+- Selected app-menu entry has a colour again.
+
+### Technical Details
+- Promoted from the testing twin kiro-qtile-nemesis (fa22def): its tested files copied in, not merged, so the twin's docs and package name stay there.
+- Recipe (KIRO-PKG-BUILD-APPS): the hide step in `readme.install`.
+- Tested on the twin on picard and riker (logins as new and existing users, break test, ATT install test 2026-12-08).
+
+### Files Modified
+- `etc/skel/.config/qtile/config.py`
+- `etc/skel/.config/qtile/rofi/colors.rasi`
+- `usr/bin/kiro-qtile-hide-upstream-session`
+- `usr/bin/kiro-qtile-session`
+- `usr/share/libalpm/hooks/kiro-qtile-hide-upstream-session.hook`
+- `usr/share/xsessions/kiro-qtile.desktop`
+
 ## 2026.11.20
 
 ### What Changed
