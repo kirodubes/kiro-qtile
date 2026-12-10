@@ -46,6 +46,7 @@
   ctrl + alt + v            vivaldi (browser)
   ctrl + alt + p            pamac-manager
   ctrl + alt + s            fish-tweak-tool
+  ctrl + alt + h            kiro-twm-tweak-tool (resolution, wallpaper, theme, gaps)
   ctrl + alt + r            archlinux-betterlockscreen
   ctrl + alt + u            pavucontrol (audio mixer)
   ctrl + alt + ,            mintstick (USB image writer)

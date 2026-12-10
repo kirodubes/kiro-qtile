@@ -226,6 +226,7 @@ keys.extend([
     Key(["control", "mod1"], "m", lazy.spawn("mintstick -m iso")),
     Key(["control", "mod1"], "u", lazy.spawn("pavucontrol")),
     Key(["control", "mod1"], "s", lazy.spawn("fish-tweak-tool")),
+    Key(["control", "mod1"], "h", lazy.spawn("kiro-twm-tweak-tool")),  # resolution, wallpaper, theme, gaps
     Key(["control", "mod1"], "Return", lazy.spawn(myTerm)),
     Key(["control", "mod1"], "t", lazy.spawn(myTerm)),
     Key(["control", "mod1"], "v", lazy.spawn("vivaldi-stable")),

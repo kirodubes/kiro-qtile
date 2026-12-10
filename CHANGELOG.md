@@ -3,12 +3,17 @@
 ## 2026.12.10
 
 ### What Changed
+- **Ctrl+Alt+H opens the Kiro TWM Tweak Tool** (resolution, wallpaper, and qtile's colour theme, gaps and border
+  width); `keybindings.txt` lists it. The tool picks colour themes through the same `active_theme` file as
+  Super+Shift+T, so the two always agree. The same change is in the twin kiro-qtile-nemesis.
 - **The installer starts by itself on the live ISO.** A qtile-only ISO built with KIB has no XFCE to launch
   Calamares, so the live session had nothing to install with. The session now starts it, the same way ohmychadwm
   and kiro-chadwm do.
   The same change is in the twin kiro-qtile-nemesis, so a later promotion keeps it.
 
 ### Technical Details
+- `Key(["control", "mod1"], "h", …)` next to fish-tweak-tool; Ctrl+Alt+H was free. Users who already have
+  `~/.config/qtile` keep their own config.py and add the line themselves or start the tool from the menu.
 - Right after the polkit agent: `[ -d /run/archiso/bootmnt ] && ! pgrep -x calamares >/dev/null && calamares_polkit -d -style kvantum`.
   The bootmnt folder exists only in the live session, so on an installed system the line does nothing; nothing has
   to remove it after the install. After the polkit agent, because `calamares_polkit` asks for the password through
@@ -16,6 +21,8 @@
 - Existing users keep their own config (skel is copied once): only new users and fresh installs get the line.
 
 ### Files Modified
+- `etc/skel/.config/qtile/config.py`
+- `etc/skel/.config/qtile/keybindings.txt`
 - `etc/skel/.config/qtile/scripts/autostart.sh`
 
 ## 2026.12.08
