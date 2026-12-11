@@ -254,8 +254,8 @@ keys.extend([
     Key([], "XF86AudioNext", lazy.spawn("playerctl next")),
     Key([], "XF86AudioPrev", lazy.spawn("playerctl previous")),
     Key([], "XF86AudioStop", lazy.spawn("playerctl stop")),
-    Key([], "XF86MonBrightnessUp", lazy.spawn("xbacklight -inc 10")),
-    Key([], "XF86MonBrightnessDown", lazy.spawn("xbacklight -dec 10")),
+    Key([], "XF86MonBrightnessUp", lazy.spawn("brightnessctl -c backlight set +10%")),
+    Key([], "XF86MonBrightnessDown", lazy.spawn("brightnessctl -c backlight set 10%-")),
 
     Key([mod, "shift"], "Escape", lazy.spawn("xkill")),
     Key([mod, "shift"], "KP_Enter", lazy.spawn("thunar")),

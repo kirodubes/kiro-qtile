@@ -118,8 +118,8 @@
   XF86AudioNext             next track
   XF86AudioPrev             previous track
   XF86AudioStop             stop playback
-  XF86MonBrightnessUp       brightness +10 (xbacklight)
-  XF86MonBrightnessDown     brightness -10 (xbacklight)
+  XF86MonBrightnessUp       brightness +10% (brightnessctl)
+  XF86MonBrightnessDown     brightness -10% (brightnessctl)
   alt + n                   wallpaper: next (variety)
   alt + p                   wallpaper: previous
   alt + f                   wallpaper: favorite

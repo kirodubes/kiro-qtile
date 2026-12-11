@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026.12.11
+
+### What Changed
+- **The brightness keys work again.** They called `xbacklight`, which does nothing on the modesetting driver most
+  laptops use today, so the keys had no effect. They now call `brightnessctl`, like kiro-bspwm, kiro-i3,
+  kiro-leftwm and kiro-chadwm since the same day. The same change is in the twin kiro-qtile-nemesis.
+
+### Technical Details
+- `XF86MonBrightnessUp/Down` → `brightnessctl -c backlight set +10%` / `10%-`; `-c backlight` skips keyboard
+  backlights. `brightnessctl` added to the recipe's `depends`. Existing users keep their own config.py (skel is
+  copied once): only new users and fresh installs get the new keys.
+
+### Files Modified
+- `etc/skel/.config/qtile/config.py`
+- `etc/skel/.config/qtile/keybindings.txt`
+
 ## 2026.12.10
 
 ### What Changed
