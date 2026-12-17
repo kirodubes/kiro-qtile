@@ -586,7 +586,7 @@ def init_widgets_list(include_tray=True):
                  foreground=colors[8],
                  padding=8,
                  mouse_callbacks={"Button1": lambda: qtile.spawn("yad --calendar --no-buttons --title=Calendar")},
-                 format="%I:%M %p  %a %d %b %Y",
+                 format="%H:%M  %a %d %b %Y",
                  ),
     ]
 

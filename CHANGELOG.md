@@ -8,12 +8,16 @@
   the premium app (found in the KiroTux qtile ISO test). The compositor now starts with `-C` (no shadows on docks),
   like kiro-bspwm since the same day. New installs and new users get it; an existing `~/.config/qtile` keeps its own
   autostart. The same change is in the twin kiro-qtile-nemesis.
+- **The bar clock is 24-hour (`%H:%M`).** It used `%I:%M %p`, and languages without AM/PM text (Dutch, German,
+  French …) showed 01:48 at 13:48 with nothing to tell them apart. The other Kiro TWM bars use `%H:%M` too.
+  New installs and new users; the same change is in the twin kiro-qtile-nemesis.
 
 ### Technical Details
 - `fastcompmgr -c -C` in `scripts/autostart.sh`; tested in the VM: with `-c` the band shows, with `-c -C` it is gone.
 
 ### Files Modified
 - `etc/skel/.config/qtile/scripts/autostart.sh`
+- `etc/skel/.config/qtile/config.py`
 
 ## 2026.12.11
 
