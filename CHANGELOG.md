@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026.12.17
+
+### What Changed
+- **No dark band across the wallpaper when the dock is on.** fastcompmgr drew a shadow behind Plank's tall,
+  see-through window: a dark band about 220 px high with a line across the wallpaper, seen with every dock look of
+  the premium app (found in the KiroTux qtile ISO test). The compositor now starts with `-C` (no shadows on docks),
+  like kiro-bspwm since the same day. New installs and new users get it; an existing `~/.config/qtile` keeps its own
+  autostart. The same change is in the twin kiro-qtile-nemesis.
+
+### Technical Details
+- `fastcompmgr -c -C` in `scripts/autostart.sh`; tested in the VM: with `-c` the band shows, with `-c -C` it is gone.
+
+### Files Modified
+- `etc/skel/.config/qtile/scripts/autostart.sh`
+
 ## 2026.12.11
 
 ### What Changed

@@ -25,7 +25,9 @@ run() {
 [ -f "$HOME/.screenlayout/$(whoami).sh" ] && sh "$HOME/.screenlayout/$(whoami).sh"
 
 # ── Compositor ────────────────────────────────────────────────────────────────
-run fastcompmgr -c                                   # Transparency and shadows
+# -C: no shadow on docks. Plank's tall see-through window got one, a dark band with a line across the wallpaper
+# (KiroTux qtile test, 2026-12-17; same fix as kiro-bspwm)
+run fastcompmgr -c -C                                # Transparency and shadows, none on docks
 
 # ── System tray applets ───────────────────────────────────────────────────────
 run nm-applet                                        # NetworkManager wifi/eth tray
