@@ -43,11 +43,15 @@ run /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1  # Polkit auth pop
 sh -c '[ -d /run/archiso/bootmnt ] && ! pgrep -x calamares >/dev/null && calamares_polkit -d -style kvantum' &
 
 # ── Volume control ────────────────────────────────────────────────────────────
-# volctl 1.x only offers a StatusNotifierItem icon; qtile's Systray widget is XEmbed.
-# snixembed bridges the two. --fork returns once it owns the watcher name, so
-# volctl finds it at start-up.
-command -v snixembed >/dev/null && ! pgrep -x snixembed >/dev/null && snixembed --fork
-run volctl                                           # PipeWire/PulseAudio volume tray
+# Started before the default sink exists, pasystray keeps its blue "not connected" logo: wait up to 10 s for it.
+# -S = symbolic icons, a white speaker on the dark bar.
+(
+  i=0
+  until pactl list short sinks 2>/dev/null | grep -qF "$(pactl get-default-sink 2>/dev/null)" || [ "$i" -ge 20 ]; do
+    sleep 0.5; i=$((i + 1))
+  done
+  run pasystray -S
+) &
 
 # ── Keyboard ──────────────────────────────────────────────────────────────────
 numlockx on &                                        # Numpad on at login

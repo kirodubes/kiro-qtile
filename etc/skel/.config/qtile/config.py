@@ -452,7 +452,7 @@ TRAY_COLORS = [0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0x5555, 0x5555, 0xFFFF, 0xAAAA, 0
 class KiroSystray(widget.Systray):
     """Systray that announces _NET_SYSTEM_TRAY_COLORS."""
 
-    # qtile's tray sets no icon colours, so GTK draws symbolic tray icons (volctl's speaker via snixembed) black
+    # qtile's tray sets no icon colours, so GTK draws symbolic tray icons (pasystray's speaker) black
     # on the dark bar. GTK reads the colours when an icon docks, so they are set in the same request batch that
     # announces the tray (login and every super+shift+r).
     def _configure(self, qtile, bar):
