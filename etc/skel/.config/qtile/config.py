@@ -191,6 +191,7 @@ keys.extend([
     # SUPER + KEYS
     Key([mod, "control"], "s", lazy.spawn("kiro-keybindings")),
     Key([mod, "control", "shift"], "g", lazy.spawn("gaming-tweak-tool")),
+    Key([mod, "control", "shift"], "v", lazy.spawn("virtual-machine-tweak-tool")),
     Key([mod], "e", lazy.spawn("code")),
     Key([mod], "x", lazy.spawn("archlinux-logout")),
     Key([mod, "shift"], "x", lazy.spawn("kiro-powermenu")),
